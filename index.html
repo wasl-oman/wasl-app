@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WASL - وصل</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f5f7;
+  color: #222;
+}
+header {
+  background: #087b50;
+  color: white;
+  padding: 22px;
+  text-align: center;
+}
+h1 { font-size: 36px; margin: 5px; }
+main {
+  max-width: 500px;
+  margin: 25px auto;
+  padding: 18px;
+}
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 14px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 8px #ddd;
+}
+button {
+  background: #087b50;
+  color: white;
+  border: 0;
+  padding: 12px 18px;
+  margin: 4px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>WASL وصل</h1>
+  <p>Connect People, Share Life</p>
+</header>
+
+<main>
+  <div class="card">
+    <h2 id="welcome">Welcome to WASL!</h2>
+    <p id="description">
+      Connect with people and discover new opportunities.
+    </p>
+    <button onclick="changeLang('en')">English</button>
+    <button onclick="changeLang('bn')">বাংলা</button>
+    <button onclick="changeLang('ar')">العربية</button>
+  </div>
+
+  <div class="card">
+    <h2>People Accounts</h2>
+    <p>Connect, share and communicate.</p>
+  </div>
+
+  <div class="card">
+    <h2>Shopkeeper Accounts</h2>
+    <p>Promote your shop and reach new customers.</p>
+  </div>
+</main>
+
+<script>
+function changeLang(lang) {
+  const text = {
+    en: ["Welcome to WASL!",
+         "Connect with people and discover new opportunities."],
+    bn: ["WASL-এ আপনাকে স্বাগতম!",
+         "মানুষের সঙ্গে যুক্ত হোন এবং নতুন সুযোগ খুঁজুন।"],
+    ar: ["مرحباً بكم في وصل!",
+         "تواصل مع الناس واكتشف فرصاً جديدة."]
+  };
+  document.getElementById("welcome").innerText = text[lang][0];
+  document.getElementById("description").innerText = text[lang][1];
+}
+</script>
+</body>
+</html>
