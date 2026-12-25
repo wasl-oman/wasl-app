@@ -9,25 +9,29 @@
 
 <style>
 * { box-sizing: border-box; }
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
   background: #f1f5f3;
   color: #222;
 }
+
 header {
   background: #087650;
   color: white;
   padding: 22px 15px;
   text-align: center;
 }
+
 header h1 { font-size: 36px; margin: 5px; }
-header p { margin: 8px; }
+
 .container {
   max-width: 600px;
   margin: 20px auto;
   padding: 12px;
 }
+
 .card {
   background: white;
   padding: 18px;
@@ -35,7 +39,9 @@ header p { margin: 8px; }
   margin-bottom: 16px;
   box-shadow: 0 2px 8px #ddd;
 }
+
 h2 { color: #087650; }
+
 button {
   background: #087650;
   color: white;
@@ -46,9 +52,12 @@ button {
   cursor: pointer;
   font-size: 15px;
 }
-button:hover { background: #065b3e; }
-.language { background: #064d38; }
-input, textarea, select {
+
+button:hover { background: #055630; }
+
+.language { background: #064d33; }
+
+input, textarea {
   width: 100%;
   padding: 13px;
   margin: 8px 0;
@@ -56,7 +65,9 @@ input, textarea, select {
   border-radius: 8px;
   font-size: 15px;
 }
+
 textarea { min-height: 90px; }
+
 .post {
   border-left: 4px solid #087650;
   padding: 12px;
@@ -65,72 +76,75 @@ textarea { min-height: 90px; }
   border-radius: 8px;
   overflow-wrap: anywhere;
 }
+
 footer {
   text-align: center;
   padding: 20px;
   color: #666;
 }
-.hidden { display: none; }
+
 </style>
 </head>
 
 <body>
 
 <header>
-  <h1>WASL وصل</h1>
-  <p id="tagline">Connect People, Share Life</p>
-  <button class="language" onclick="changeLang('en')">English</button>
-  <button class="language" onclick="changeLang('bn')">বাংলা</button>
-  <button class="language" onclick="changeLang('ar')">العربية</button>
+<h1>WASL وصل</h1>
+<p id="tagline">Connect People, Share Life</p>
 </header>
 
-<main class="container">
+<div class="container">
 
-  <div class="card">
-    <h2 id="welcome">Welcome to WASL!</h2>
-    <p id="intro">Connect with people and discover new opportunities.</p>
-  </div>
+<div class="card">
+<button class="language" onclick="changeLang('en')">English</button>
+<button class="language" onclick="changeLang('bn')">বাংলা</button>
+<button class="language" onclick="changeLang('ar')">العربية</button>
+</div>
 
-  <div class="card">
-    <h2 id="accountTitle">Choose Your Account</h2>
-    <button onclick="chooseAccount('people')" id="peopleBtn">People Account</button>
-    <button onclick="chooseAccount('shop')" id="shopBtn">Shopkeeper Account</button>
-    <p id="accountMessage">Choose an account type to continue.</p>
-  </div>
+<div class="card">
+<h2 id="welcome">Welcome to WASL!</h2>
+<p id="intro">Connect with people and discover new opportunities.</p>
+</div>
 
-  <div class="card">
-    <h2 id="postTitle">Create a Post</h2>
-    <textarea id="postText" placeholder="What would you like to share?"></textarea>
-    <button onclick="addPost()" id="postBtn">Publish Post</button>
-    <div id="posts"></div>
-  </div>
+<div class="card">
+<h2 id="accountTitle">Choose Your Account</h2>
+<button onclick="chooseAccount('people')" id="peopleBtn">People Account</button>
+<button onclick="chooseAccount('shop')" id="shopBtn">Shopkeeper Account</button>
+<p id="accountMessage">Choose an account type to continue.</p>
+</div>
 
-  <div class="card">
-    <h2 id="shopTitle">Shopkeeper Zone</h2>
-    <p id="shopDescription">Promote your shop and reach new customers.</p>
-    <input id="shopName" placeholder="Shop name">
-    <textarea id="shopAd" placeholder="Write your shop advertisement"></textarea>
-    <button onclick="publishAd()" id="adBtn">Publish Advertisement</button>
-    <div id="ads"></div>
-  </div>
+<div class="card">
+<h2 id="postTitle">Create a Post</h2>
+<textarea id="postText" placeholder="What would you like to share?"></textarea>
+<button onclick="addPost()" id="postBtn">Publish Post</button>
+<div id="posts"></div>
+</div>
 
-  <div class="card">
-    <h2 id="aboutTitle">About WASL</h2>
-    <p id="aboutText">
-      WASL is a social platform to connect people,
-      share ideas and help businesses grow.
-    </p>
-  </div>
+<div class="card">
+<h2 id="shopTitle">Shopkeeper Zone</h2>
+<p id="shopDescription">Promote your shop and reach new customers.</p>
+<input id="shopName" placeholder="Shop name">
+<textarea id="shopAd" placeholder="Write your shop advertisement"></textarea>
+<button onclick="publishAd()" id="adBtn">Publish Advertisement</button>
+<div id="ads"></div>
+</div>
 
-</main>
+<div class="card">
+<h2 id="aboutTitle">About WASL</h2>
+<p id="aboutText">
+WASL is a social platform to connect people,
+share ideas and help businesses grow.
+</p>
+</div>
+
+</div>
 
 <footer>
-  <p>WASL وصل © 2026</p>
-  <p id="footerText">Connecting People, Building Opportunities.</p>
+<p>WASL 2026 وصل</p>
+<p id="footerText">Connecting People, Building Opportunities.</p>
 </footer>
 
 <script>
-
 const translations = {
 en: {
 tagline:"Connect People, Share Life",
@@ -155,8 +169,10 @@ peopleSelected:"People account selected.",
 shopSelected:"Shopkeeper account selected.",
 emptyPost:"Please write something first.",
 emptyAd:"Please enter your shop name and advertisement.",
-like:"Like"
+like:"Like",
+liked:"Liked"
 },
+
 bn: {
 tagline:"মানুষের সঙ্গে যুক্ত হোন, জীবন ভাগ করুন",
 welcome:"WASL-এ আপনাকে স্বাগতম!",
@@ -180,13 +196,15 @@ peopleSelected:"সাধারণ মানুষের অ্যাকাউ�
 shopSelected:"দোকানদারের অ্যাকাউন্ট নির্বাচন করা হয়েছে।",
 emptyPost:"আগে কিছু লিখুন।",
 emptyAd:"দোকানের নাম ও বিজ্ঞাপন লিখুন।",
-like:"লাইক"
+like:"লাইক",
+liked:"লাইক দেওয়া হয়েছে"
 },
+
 ar: {
 tagline:"تواصل مع الناس وشارك الحياة",
 welcome:"مرحباً بكم في وصل!",
 intro:"تواصل مع الناس واكتشف فرصاً جديدة.",
-accountTitle:"اختر نوع حسابك",
+accountTitle:"اختر نوع الحساب",
 peopleBtn:"حساب شخصي",
 shopBtn:"حساب صاحب متجر",
 accountMessage:"اختر نوع الحساب للمتابعة.",
@@ -205,22 +223,25 @@ peopleSelected:"تم اختيار الحساب الشخصي.",
 shopSelected:"تم اختيار حساب صاحب المتجر.",
 emptyPost:"يرجى كتابة شيء أولاً.",
 emptyAd:"يرجى إدخال اسم المتجر والإعلان.",
-like:"إعجاب"
+like:"إعجاب",
+liked:"تم الإعجاب"
 }
 };
 
 let currentLang = "en";
+let accountType = "";
 
 function changeLang(lang) {
   currentLang = lang;
   const t = translations[lang];
+
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
 
   const ids = [
     "tagline","welcome","intro","accountTitle",
-    "peopleBtn","shopBtn","accountMessage","postTitle",
-    "postBtn","shopTitle","shopDescription","adBtn",
+    "peopleBtn","shopBtn","postTitle","postBtn",
+    "shopTitle","shopDescription","adBtn",
     "aboutTitle","aboutText","footerText"
   ];
 
@@ -231,39 +252,77 @@ function changeLang(lang) {
   document.getElementById("postText").placeholder = t.postPlaceholder;
   document.getElementById("shopName").placeholder = t.shopPlaceholder;
   document.getElementById("shopAd").placeholder = t.adPlaceholder;
+
+  if (accountType) {
+    document.getElementById("accountMessage").innerText =
+      accountType === "people" ? t.peopleSelected : t.shopSelected;
+  } else {
+    document.getElementById("accountMessage").innerText = t.accountMessage;
+  }
+
+  renderPosts();
+  renderAds();
 }
 
 function chooseAccount(type) {
+  accountType = type;
   const t = translations[currentLang];
+
   document.getElementById("accountMessage").innerText =
     type === "people" ? t.peopleSelected : t.shopSelected;
+}
+
+function getSaved(key) {
+  try {
+    return JSON.parse(localStorage.getItem(key)) || [];
+  } catch {
+    return [];
+  }
 }
 
 function addPost() {
   const field = document.getElementById("postText");
   const value = field.value.trim();
+
   if (!value) {
     alert(translations[currentLang].emptyPost);
     return;
   }
 
-  const post = document.createElement("div");
-  post.className = "post";
-  const content = document.createElement("p");
-  content.innerText = value;
-  post.appendChild(content);
+  const posts = getSaved("waslPosts");
+  posts.unshift({text:value, likes:0});
+  localStorage.setItem("waslPosts", JSON.stringify(posts));
 
-  const like = document.createElement("button");
-  like.innerText = translations[currentLang].like + " (0)";
-  let count = 0;
-  like.onclick = function() {
-    count++;
-    like.innerText = translations[currentLang].like + " (" + count + ")";
-  };
-  post.appendChild(like);
-
-  document.getElementById("posts").prepend(post);
   field.value = "";
+  renderPosts();
+}
+
+function renderPosts() {
+  const area = document.getElementById("posts");
+  const t = translations[currentLang];
+  area.replaceChildren();
+
+  getSaved("waslPosts").forEach((post, index) => {
+    const box = document.createElement("div");
+    box.className = "post";
+
+    const content = document.createElement("p");
+    content.textContent = post.text;
+
+    const like = document.createElement("button");
+    like.textContent = t.like + " (" + post.likes + ")";
+
+    like.onclick = function() {
+      const posts = getSaved("waslPosts");
+      posts[index].likes++;
+      localStorage.setItem("waslPosts", JSON.stringify(posts));
+      renderPosts();
+    };
+
+    box.appendChild(content);
+    box.appendChild(like);
+    area.appendChild(box);
+  });
 }
 
 function publishAd() {
@@ -275,24 +334,38 @@ function publishAd() {
     return;
   }
 
-  const ad = document.createElement("div");
-  ad.className = "post";
-
-  const title = document.createElement("h3");
-  title.innerText = name;
-
-  const description = document.createElement("p");
-  description.innerText = message;
-
-  ad.appendChild(title);
-  ad.appendChild(description);
-
-  document.getElementById("ads").prepend(ad);
+  const ads = getSaved("waslAds");
+  ads.unshift({name, message});
+  localStorage.setItem("waslAds", JSON.stringify(ads));
 
   document.getElementById("shopName").value = "";
   document.getElementById("shopAd").value = "";
+
+  renderAds();
 }
 
+function renderAds() {
+  const area = document.getElementById("ads");
+  area.replaceChildren();
+
+  getSaved("waslAds").forEach(ad => {
+    const box = document.createElement("div");
+    box.className = "post";
+
+    const title = document.createElement("h3");
+    title.textContent = ad.name;
+
+    const description = document.createElement("p");
+    description.textContent = ad.message;
+
+    box.appendChild(title);
+    box.appendChild(description);
+    area.appendChild(box);
+  });
+}
+
+renderPosts();
+renderAds();
 </script>
 
 </body>
