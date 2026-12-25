@@ -1,87 +1,299 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087650">
 <title>WASL - وصل</title>
+
 <style>
+* { box-sizing: border-box; }
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background: #f3f5f7;
+  background: #f1f5f3;
   color: #222;
 }
 header {
-  background: #087b50;
+  background: #087650;
   color: white;
-  padding: 22px;
+  padding: 22px 15px;
   text-align: center;
 }
-h1 { font-size: 36px; margin: 5px; }
-main {
-  max-width: 500px;
-  margin: 25px auto;
-  padding: 18px;
+header h1 { font-size: 36px; margin: 5px; }
+header p { margin: 8px; }
+.container {
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 12px;
 }
 .card {
   background: white;
-  padding: 22px;
+  padding: 18px;
   border-radius: 14px;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
   box-shadow: 0 2px 8px #ddd;
 }
+h2 { color: #087650; }
 button {
-  background: #087b50;
+  background: #087650;
   color: white;
   border: 0;
-  padding: 12px 18px;
+  padding: 12px 16px;
   margin: 4px;
   border-radius: 8px;
   cursor: pointer;
+  font-size: 15px;
 }
+button:hover { background: #065b3e; }
+.language { background: #064d38; }
+input, textarea, select {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+}
+textarea { min-height: 90px; }
+.post {
+  border-left: 4px solid #087650;
+  padding: 12px;
+  background: #f5f8f6;
+  margin-top: 12px;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #666;
+}
+.hidden { display: none; }
 </style>
 </head>
+
 <body>
+
 <header>
   <h1>WASL وصل</h1>
-  <p>Connect People, Share Life</p>
+  <p id="tagline">Connect People, Share Life</p>
+  <button class="language" onclick="changeLang('en')">English</button>
+  <button class="language" onclick="changeLang('bn')">বাংলা</button>
+  <button class="language" onclick="changeLang('ar')">العربية</button>
 </header>
 
-<main>
+<main class="container">
+
   <div class="card">
     <h2 id="welcome">Welcome to WASL!</h2>
-    <p id="description">
-      Connect with people and discover new opportunities.
+    <p id="intro">Connect with people and discover new opportunities.</p>
+  </div>
+
+  <div class="card">
+    <h2 id="accountTitle">Choose Your Account</h2>
+    <button onclick="chooseAccount('people')" id="peopleBtn">People Account</button>
+    <button onclick="chooseAccount('shop')" id="shopBtn">Shopkeeper Account</button>
+    <p id="accountMessage">Choose an account type to continue.</p>
+  </div>
+
+  <div class="card">
+    <h2 id="postTitle">Create a Post</h2>
+    <textarea id="postText" placeholder="What would you like to share?"></textarea>
+    <button onclick="addPost()" id="postBtn">Publish Post</button>
+    <div id="posts"></div>
+  </div>
+
+  <div class="card">
+    <h2 id="shopTitle">Shopkeeper Zone</h2>
+    <p id="shopDescription">Promote your shop and reach new customers.</p>
+    <input id="shopName" placeholder="Shop name">
+    <textarea id="shopAd" placeholder="Write your shop advertisement"></textarea>
+    <button onclick="publishAd()" id="adBtn">Publish Advertisement</button>
+    <div id="ads"></div>
+  </div>
+
+  <div class="card">
+    <h2 id="aboutTitle">About WASL</h2>
+    <p id="aboutText">
+      WASL is a social platform to connect people,
+      share ideas and help businesses grow.
     </p>
-    <button onclick="changeLang('en')">English</button>
-    <button onclick="changeLang('bn')">বাংলা</button>
-    <button onclick="changeLang('ar')">العربية</button>
   </div>
 
-  <div class="card">
-    <h2>People Accounts</h2>
-    <p>Connect, share and communicate.</p>
-  </div>
-
-  <div class="card">
-    <h2>Shopkeeper Accounts</h2>
-    <p>Promote your shop and reach new customers.</p>
-  </div>
 </main>
 
+<footer>
+  <p>WASL وصل © 2026</p>
+  <p id="footerText">Connecting People, Building Opportunities.</p>
+</footer>
+
 <script>
-function changeLang(lang) {
-  const text = {
-    en: ["Welcome to WASL!",
-         "Connect with people and discover new opportunities."],
-    bn: ["WASL-এ আপনাকে স্বাগতম!",
-         "মানুষের সঙ্গে যুক্ত হোন এবং নতুন সুযোগ খুঁজুন।"],
-    ar: ["مرحباً بكم في وصل!",
-         "تواصل مع الناس واكتشف فرصاً جديدة."]
-  };
-  document.getElementById("welcome").innerText = text[lang][0];
-  document.getElementById("description").innerText = text[lang][1];
+
+const translations = {
+en: {
+tagline:"Connect People, Share Life",
+welcome:"Welcome to WASL!",
+intro:"Connect with people and discover new opportunities.",
+accountTitle:"Choose Your Account",
+peopleBtn:"People Account",
+shopBtn:"Shopkeeper Account",
+accountMessage:"Choose an account type to continue.",
+postTitle:"Create a Post",
+postPlaceholder:"What would you like to share?",
+postBtn:"Publish Post",
+shopTitle:"Shopkeeper Zone",
+shopDescription:"Promote your shop and reach new customers.",
+shopPlaceholder:"Shop name",
+adPlaceholder:"Write your shop advertisement",
+adBtn:"Publish Advertisement",
+aboutTitle:"About WASL",
+aboutText:"WASL is a social platform to connect people, share ideas and help businesses grow.",
+footerText:"Connecting People, Building Opportunities.",
+peopleSelected:"People account selected.",
+shopSelected:"Shopkeeper account selected.",
+emptyPost:"Please write something first.",
+emptyAd:"Please enter your shop name and advertisement.",
+like:"Like"
+},
+bn: {
+tagline:"মানুষের সঙ্গে যুক্ত হোন, জীবন ভাগ করুন",
+welcome:"WASL-এ আপনাকে স্বাগতম!",
+intro:"মানুষের সঙ্গে যুক্ত হোন এবং নতুন সুযোগ খুঁজুন।",
+accountTitle:"আপনার অ্যাকাউন্ট নির্বাচন করুন",
+peopleBtn:"সাধারণ মানুষের অ্যাকাউন্ট",
+shopBtn:"দোকানদারের অ্যাকাউন্ট",
+accountMessage:"চালিয়ে যেতে একটি অ্যাকাউন্ট নির্বাচন করুন।",
+postTitle:"নতুন পোস্ট লিখুন",
+postPlaceholder:"আপনি কী শেয়ার করতে চান?",
+postBtn:"পোস্ট প্রকাশ করুন",
+shopTitle:"দোকানদার বিভাগ",
+shopDescription:"আপনার দোকানের প্রচার করুন এবং নতুন ক্রেতা খুঁজুন।",
+shopPlaceholder:"দোকানের নাম",
+adPlaceholder:"আপনার দোকানের বিজ্ঞাপন লিখুন",
+adBtn:"বিজ্ঞাপন প্রকাশ করুন",
+aboutTitle:"WASL সম্পর্কে",
+aboutText:"WASL একটি সামাজিক প্ল্যাটফর্ম, যেখানে মানুষ যুক্ত হবে, মতামত শেয়ার করবে এবং ব্যবসার উন্নতি করবে।",
+footerText:"মানুষের সংযোগ, নতুন সুযোগ।",
+peopleSelected:"সাধারণ মানুষের অ্যাকাউন্ট নির্বাচন করা হয়েছে।",
+shopSelected:"দোকানদারের অ্যাকাউন্ট নির্বাচন করা হয়েছে।",
+emptyPost:"আগে কিছু লিখুন।",
+emptyAd:"দোকানের নাম ও বিজ্ঞাপন লিখুন।",
+like:"লাইক"
+},
+ar: {
+tagline:"تواصل مع الناس وشارك الحياة",
+welcome:"مرحباً بكم في وصل!",
+intro:"تواصل مع الناس واكتشف فرصاً جديدة.",
+accountTitle:"اختر نوع حسابك",
+peopleBtn:"حساب شخصي",
+shopBtn:"حساب صاحب متجر",
+accountMessage:"اختر نوع الحساب للمتابعة.",
+postTitle:"إنشاء منشور",
+postPlaceholder:"ماذا تريد أن تشارك؟",
+postBtn:"نشر المنشور",
+shopTitle:"قسم أصحاب المتاجر",
+shopDescription:"روّج لمتجرك واجذب عملاء جدد.",
+shopPlaceholder:"اسم المتجر",
+adPlaceholder:"اكتب إعلان متجرك",
+adBtn:"نشر الإعلان",
+aboutTitle:"عن وصل",
+aboutText:"وصل منصة اجتماعية للتواصل ومشاركة الأفكار ومساعدة الأعمال على النمو.",
+footerText:"نربط الناس ونبني الفرص.",
+peopleSelected:"تم اختيار الحساب الشخصي.",
+shopSelected:"تم اختيار حساب صاحب المتجر.",
+emptyPost:"يرجى كتابة شيء أولاً.",
+emptyAd:"يرجى إدخال اسم المتجر والإعلان.",
+like:"إعجاب"
 }
+};
+
+let currentLang = "en";
+
+function changeLang(lang) {
+  currentLang = lang;
+  const t = translations[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+  const ids = [
+    "tagline","welcome","intro","accountTitle",
+    "peopleBtn","shopBtn","accountMessage","postTitle",
+    "postBtn","shopTitle","shopDescription","adBtn",
+    "aboutTitle","aboutText","footerText"
+  ];
+
+  ids.forEach(id => {
+    document.getElementById(id).innerText = t[id];
+  });
+
+  document.getElementById("postText").placeholder = t.postPlaceholder;
+  document.getElementById("shopName").placeholder = t.shopPlaceholder;
+  document.getElementById("shopAd").placeholder = t.adPlaceholder;
+}
+
+function chooseAccount(type) {
+  const t = translations[currentLang];
+  document.getElementById("accountMessage").innerText =
+    type === "people" ? t.peopleSelected : t.shopSelected;
+}
+
+function addPost() {
+  const field = document.getElementById("postText");
+  const value = field.value.trim();
+  if (!value) {
+    alert(translations[currentLang].emptyPost);
+    return;
+  }
+
+  const post = document.createElement("div");
+  post.className = "post";
+  const content = document.createElement("p");
+  content.innerText = value;
+  post.appendChild(content);
+
+  const like = document.createElement("button");
+  like.innerText = translations[currentLang].like + " (0)";
+  let count = 0;
+  like.onclick = function() {
+    count++;
+    like.innerText = translations[currentLang].like + " (" + count + ")";
+  };
+  post.appendChild(like);
+
+  document.getElementById("posts").prepend(post);
+  field.value = "";
+}
+
+function publishAd() {
+  const name = document.getElementById("shopName").value.trim();
+  const message = document.getElementById("shopAd").value.trim();
+
+  if (!name || !message) {
+    alert(translations[currentLang].emptyAd);
+    return;
+  }
+
+  const ad = document.createElement("div");
+  ad.className = "post";
+
+  const title = document.createElement("h3");
+  title.innerText = name;
+
+  const description = document.createElement("p");
+  description.innerText = message;
+
+  ad.appendChild(title);
+  ad.appendChild(description);
+
+  document.getElementById("ads").prepend(ad);
+
+  document.getElementById("shopName").value = "";
+  document.getElementById("shopAd").value = "";
+}
+
 </script>
+
 </body>
 </html>
